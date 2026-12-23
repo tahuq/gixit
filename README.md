@@ -1,6 +1,6 @@
 # gixit
 
-gixit exists because half lint on monetary amounts kept going wrong in our scripts.
+gixit checks currency stored as floats, how dollars round to cents, USD and EUR codes, and line items that disagree with totals.
 
 Half lint checks for monetary amounts (python, single file, no dependencies)
 
@@ -38,6 +38,11 @@ raise SystemExit(code)
 ```
 
 Returns 0 if nothing was found, 1 if any check failed, 2 if the input could not be read.
+
+
+## Details
+
+It applies banker's rounding to tax amounts, flags more than two fractional digits, validates USD and EUR codes, and finds line items that disagree with the total.
 
 ## Command-line options
 
